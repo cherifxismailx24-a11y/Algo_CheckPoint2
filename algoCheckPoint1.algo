@@ -1,0 +1,32 @@
+
+ALGORITHM sommeDistincte
+VAR
+    var Set1 : ARRAY_OF INTEGER[];
+    var Set2 : ARRAY_OF INTEGER[];
+    var sum = 0;
+    var found : boolean;
+BEGIN
+    FOR i FROM 1 TO Set1.length STEP 1 do;
+        found := false;
+        For j from 1 to Set2.length Step 1 do;
+            If (Set1[i] = Set2[j]) then;
+                found := true;
+            End_If
+        End_For
+        If (found = false) Then;
+            sum = sum + Set1[i];
+        End_If
+    END_FOR
+    FOR i FROM 1 TO Set2.length STEP 1 DO
+        found := false;
+        FOR j FROM 1 to Set1.length STEP 1 do;
+            If (Set2[i] = Set1[j]) then;
+                found := true;
+            End_If
+    END_FOR
+        If found := false then;
+            sum = sum + Set2[i];
+        EndIf
+    EndFor
+    write ("Sum of distinct elements = ", sum);
+END
